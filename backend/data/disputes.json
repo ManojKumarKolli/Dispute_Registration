@@ -1,0 +1,125 @@
+{
+  "active_disputes": {
+    "101003": {
+      "case_id": "CASE-101003-20260101010101",
+      "status": "OPEN",
+      "created_at": "2026-01-01T01:01:01Z",
+      "reason": "Unauthorized / goods not received"
+    },
+    "101001": {
+      "case_id": "CASE-1770234831-101001",
+      "status": "OPEN",
+      "created_at": "2026-02-04T14:53:51.654499Z"
+    },
+    "101004": {
+      "status": "ACTIVE",
+      "case_id": "CASE-101004-20260204164536",
+      "created_at": "2026-02-04T16:45:36Z"
+    },
+    "101000": {
+      "status": "ACTIVE",
+      "case_id": "CASE-101000-20260205191407",
+      "created_at": "2026-02-05T19:14:07Z"
+    },
+    "101002": {
+      "status": "ACTIVE",
+      "case_id": "CASE-101002-20260206182308",
+      "created_at": "2026-02-06T18:23:08Z"
+    },
+    "101014": {
+      "status": "ACTIVE",
+      "case_id": "CASE-101014-20260207050912",
+      "created_at": "2026-02-07T05:09:12Z"
+    },
+    "101015": {
+      "status": "ACTIVE",
+      "case_id": "CASE-101015-20260207050912",
+      "created_at": "2026-02-07T05:09:12Z"
+    },
+    "101013": {
+      "status": "ACTIVE",
+      "case_id": "CASE-101013-20260207191624",
+      "created_at": "2026-02-07T19:16:24Z"
+    }
+  },
+  "history": [],
+  "cases": [
+    {
+      "case_id": "CASE-1770234831-101001",
+      "txn_id": "101001",
+      "customer_id": "CUST1001",
+      "account_number": "ACC1001",
+      "merchant": "FuelUp",
+      "amount": 742.06,
+      "date": "2026-01-24",
+      "status": "OPEN",
+      "created_at": "2026-02-04T14:53:51.654499Z"
+    },
+    {
+      "case_id": "CASE-101004-20260204164536",
+      "customer_id": "CUST1001",
+      "account_number": "ACC1001",
+      "txn_id": "101004",
+      "merchant": "Green Pharmacy",
+      "amount": 168.62,
+      "date": "2025-11-15",
+      "status": "ACTIVE",
+      "created_at": "2026-02-04T16:45:36Z"
+    },
+    {
+      "case_id": "CASE-101000-20260205191407",
+      "customer_id": "CUST1001",
+      "account_number": "ACC1001",
+      "txn_id": "101000",
+      "merchant": "Walmart",
+      "amount": 744.46,
+      "date": "2026-01-24",
+      "status": "ACTIVE",
+      "created_at": "2026-02-05T19:14:07Z"
+    },
+    {
+      "case_id": "CASE-101002-20260206182308",
+      "customer_id": "CUST1001",
+      "account_number": "ACC1001",
+      "txn_id": "101002",
+      "merchant": "Walmart",
+      "amount": 710.0,
+      "date": "2026-01-23",
+      "status": "ACTIVE",
+      "created_at": "2026-02-06T18:23:08Z"
+    },
+    {
+      "case_id": "CASE-101014-20260207050912",
+      "customer_id": "CUST1004",
+      "account_number": "ACC1004",
+      "txn_id": "101014",
+      "merchant": "FuelUp",
+      "amount": 742.06,
+      "date": "2026-01-29",
+      "status": "ACTIVE",
+      "created_at": "2026-02-07T05:09:12Z"
+    },
+    {
+      "case_id": "CASE-101015-20260207050912",
+      "customer_id": "CUST1004",
+      "account_number": "ACC1004",
+      "txn_id": "101015",
+      "merchant": "Amazon",
+      "amount": 305.55,
+      "date": "2026-01-28",
+      "status": "ACTIVE",
+      "created_at": "2026-02-07T05:09:12Z"
+    },
+    {
+      "case_id": "CASE-101013-20260207191624",
+      "customer_id": "CUST1003",
+      "account_number": "ACC1003",
+      "txn_id": "101013",
+      "merchant": "Amazon Prime",
+      "amount": 15.99,
+      "date": "2026-01-14",
+      "status": "ACTIVE",
+      "created_at": "2026-02-07T19:16:24Z"
+    }
+  ]
+}
