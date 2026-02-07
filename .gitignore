@@ -1,0 +1,9 @@
+# ignore all env files
+.env
+
+env/
+venv/
+
+# Pycache files
+__pycache__/
+.DS_Store
