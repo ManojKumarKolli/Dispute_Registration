@@ -1,5 +1,9 @@
-streamlit>=1.36
-pandas>=2.0
-python-dotenv>=1.0
-langgraph>=0.2.0
-openai>=1.0.0
+streamlit
+pandas
+python-dotenv
+langgraph
+openai
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart

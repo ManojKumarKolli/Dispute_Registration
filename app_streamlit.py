@@ -7,14 +7,14 @@ from typing import Any, Dict, List, Optional
 import pandas as pd
 import streamlit as st
 
-from data import (
+from backend.data import (
     verify_demo_login,
     verify_customer,
     mask_account_number,
     register_dispute_cases,
     load_transactions_df,
 )
-from dispute_spot_stage import run_dispute_spotting
+from backend.dispute_spot_stage import run_dispute_spotting
 
 
 st.set_page_config(page_title="Dispute Creation Agent", layout="wide")

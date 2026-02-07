@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Dispute Creation Agent</title>
+  <link rel="stylesheet" href="./dispute-creation.css"/>
+</head>
+
+<body>
+  <!-- Background layers -->
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Page loader -->
+  <div class="pageLoader hidden" id="pageLoader">
+    <div class="loaderCard">
+      <div class="spinner"></div>
+      <div class="loaderText">
+        <div class="loaderTitle">Processing...</div>
+        <div class="loaderSub">Please wait</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login gate -->
+  <div class="authGate" id="authGate">
+    <div class="authCard">
+      <div class="authBrand">
+        <div class="authTitle">Dispute Creation Agent</div>
+        <div class="authSub">Login to access the dispute creation system</div>
+      </div>
+
+      <div class="authForm">
+        <div class="formRow">
+          <label>Username</label>
+          <input id="loginUser" placeholder="admin" autocomplete="username"/>
+        </div>
+        <div class="formRow">
+          <label>Password</label>
+          <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password"/>
+        </div>
+
+        <div class="formRow inline">
+          <button class="btn primary" id="loginBtn">Login</button>
+        </div>
+
+        <div class="authError" id="authError"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div class="app hidden" id="appRoot">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="title">Dispute Creation Agent</div>
+        <div class="subtitle">Intake & Registration System</div>
+      </div>
+      <div class="topActions">
+        <div class="userPill" id="userPill">Assistant: Intake Agent</div>
+        <button class="btn ghost" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <!-- Tab navigation -->
+    <div class="tabNav">
+      <button class="tabBtn active" data-tab="intake" id="tabIntake">Intake</button>
+      <button class="tabBtn" data-tab="register" id="tabRegister">Register Disputes</button>
+    </div>
+
+    <main class="content">
+      
+      <!-- INTAKE TAB -->
+      <section class="tabPanel active" id="panelIntake">
+        
+        <!-- Customer Verification -->
+        <div class="panel">
+          <div class="panelHead">
+            <h2>Verify Customer</h2>
+          </div>
+
+          <div class="grid3">
+            <div class="formRow">
+              <label>Full Name</label>
+              <input id="custFullName" placeholder="Kristina Robinson"/>
+            </div>
+            <div class="formRow">
+              <label>Date of Birth</label>
+              <input id="custDOB" placeholder="1987-06-10 or Jun 10 1987"/>
+            </div>
+            <div class="formRow">
+              <label>Mobile</label>
+              <input id="custMobile" placeholder="4825557602"/>
+            </div>
+          </div>
+
+          <div class="formRow">
+            <button class="btn primary" id="verifyBtn">Verify Customer</button>
+          </div>
+
+          <div class="custCard hidden" id="custCard">
+            <div class="custCardIcon">✓</div>
+            <div class="custCardInfo">
+              <div class="custName" id="custName">—</div>
+              <div class="custMeta" id="custMeta">Account: ****</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transaction Matching -->
+        <div class="panel hidden" id="matchingPanel">
+          <div class="panelHead">
+            <h2>Transaction Matching</h2>
+            <div class="hint">Describe the charge to dispute (merchant/date/amount or TXN ID)</div>
+          </div>
+
+          <div class="formRow">
+            <label>Search Query</label>
+            <input id="queryInput" placeholder="e.g., Amazon $150 last month, TXN 101280, FuelUp around 700"/>
+          </div>
+
+          <div class="formRow">
+            <button class="btn primary" id="findBtn">Find Matching Transactions</button>
+          </div>
+
+          <div class="alertBox hidden" id="queryAlert"></div>
+
+          <!-- Likely Matches table -->
+          <div class="tableSection hidden" id="likelySection">
+            <div class="sectionHead">
+              <h3>Likely Matches</h3>
+            </div>
+            <div class="tableWrap">
+              <table class="table" id="likelyTable">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="selectAllLikely"/></th>
+                    <th>TXN ID</th>
+                    <th>Date</th>
+                    <th>Merchant</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="likelyBody"></tbody>
+              </table>
+            </div>
+            <div class="formRow">
+              <button class="btn success" id="addToBasketBtn">Add Selected to Basket</button>
+            </div>
+          </div>
+
+          <!-- Already Disputed -->
+          <div class="tableSection hidden" id="alreadySection">
+            <details class="accordion">
+              <summary>Already Disputed (info)</summary>
+              <div class="tableWrap">
+                <table class="table" id="alreadyTable">
+                  <thead>
+                    <tr>
+                      <th>TXN ID</th>
+                      <th>Date</th>
+                      <th>Merchant</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="alreadyBody"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+
+          <!-- Basket Summary -->
+          <div class="basketSection hidden" id="basketSection">
+            <div class="sectionHead">
+              <h3>Basket (Selected Disputes)</h3>
+              <button class="btn ghost small" id="clearBasketBtn">Clear Basket</button>
+            </div>
+            <div class="tableWrap">
+              <table class="table" id="basketTable">
+                <thead>
+                  <tr>
+                    <th>TXN ID</th>
+                    <th>Date</th>
+                    <th>Merchant</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="basketBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- REGISTER TAB -->
+      <section class="tabPanel" id="panelRegister">
+        
+        <div class="panel">
+          <div class="panelHead">
+            <h2>Register Disputes</h2>
+          </div>
+
+          <div class="noCustomerMsg" id="noCustomerMsg">
+            <div class="emptyIcon">👤</div>
+            <div class="emptyText">Verify customer first in the Intake tab.</div>
+          </div>
+
+          <div class="registerContent hidden" id="registerContent">
+            
+            <!-- Basket preview -->
+            <div class="sectionHead">
+              <h3>Selected Disputes (Basket)</h3>
+            </div>
+
+            <div class="emptyBasket hidden" id="emptyBasket">
+              <div class="emptyIcon">🛒</div>
+              <div class="emptyText">Basket is empty. Add transactions from Intake tab.</div>
+            </div>
+
+            <div class="tableWrap hidden" id="registerBasketWrap">
+              <table class="table" id="registerBasketTable">
+                <thead>
+                  <tr>
+                    <th>TXN ID</th>
+                    <th>Date</th>
+                    <th>Merchant</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="registerBasketBody"></tbody>
+              </table>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Dispute mode selection -->
+            <div class="formRow">
+              <label>Dispute Mode</label>
+              <div class="radioGroup">
+                <label class="radioOption">
+                  <input type="radio" name="disputeMode" value="selected" checked/>
+                  <span>Dispute only selected TXN IDs</span>
+                </label>
+                <label class="radioOption">
+                  <input type="radio" name="disputeMode" value="all"/>
+                  <span>Dispute ALL shown</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Reason textarea -->
+            <div class="formRow">
+              <label>Reason for Dispute</label>
+              <textarea id="disputeReason" rows="4" placeholder="Please describe why you are disputing these transactions (e.g., unauthorized charge, service not received, duplicate transaction)..."></textarea>
+            </div>
+
+            <div class="formRow">
+              <button class="btn primary large" id="registerBtn">Register Disputes</button>
+            </div>
+
+            <!-- Success result -->
+            <div class="resultCard hidden" id="resultCard">
+              <div class="resultIcon">✅</div>
+              <div class="resultContent">
+                <div class="resultTitle">Dispute(s) Registered Successfully</div>
+                <div class="resultMeta" id="resultMeta"></div>
+                <div class="resultCredits">
+                  <div class="creditItem">
+                    <span class="creditLabel">Provisional Credit Issued:</span>
+                    <span class="creditValue" id="provisionalCredit">$0.00</span>
+                  </div>
+                  <div class="creditItem">
+                    <span class="creditLabel">Open To Buy:</span>
+                    <span class="creditValue" id="openToBuy">$0.00</span>
+                  </div>
+                </div>
+                <div class="resultHint">Do you have any other transactions to dispute? Go back to <strong>Intake</strong> and search again.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+  </div>
+
+  <script src="./dispute-creation.js"></script>
+</body>
+</html>
